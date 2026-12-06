@@ -6,34 +6,51 @@
 
 export const profile = {
   name: 'Jabulile Mashibini',
-  role: 'Junior Full Stack Developer',
+  role: 'Software Developer',
   email: 'jabu.mashibs@gmail.com',
   phone: '060 613 1823',
   github: 'https://github.com/Jabulile1704',
   githubLabel: 'github.com/Jabulile1704',
   linkedin: 'https://linkedin.com/in/jabulile-mashibini',
   linkedinLabel: 'linkedin.com/in/jabulile-mashibini',
-  cvFile: 'Jabulile_Mashibini_CV_Junior_Full_Stack_Developer.pdf',
+  cvFile: 'Jabulile_Mashibini_CV_Software_Developer.pdf',
   photo: `${import.meta.env.BASE_URL}jabulile.jpg`,
 }
 
 export const heroIntro =
-  'I build full-stack apps, mostly Flutter on the front with Firebase, ASP.NET Core or Azure behind it, lately native iOS in Swift and SwiftUI, and I teach software engineering at CTU Training Solutions. This site is laid out like a train map: one line for the things I have built, one for work, one for certifications.'
+  'I build complete, working apps: native Android in Kotlin and Jetpack Compose, native iOS in Swift and SwiftUI, and Flutter with Firebase, ASP.NET Core or Azure behind it, and I teach software engineering at CTU Training Solutions. This site is laid out like a train map: one line for the things I have built, one for work, one for certifications.'
 
 export const about = [
   'I’m a software engineer and facilitator based in South Africa. During the day I teach C#, Java and full-stack development at CTU Training Solutions. The rest of the time I build complete applications, from requirements and ERDs through to CI/CD and a working release.',
-  'The project I’m proudest of is MoTiroong, a staff attendance platform for the Mangaung Metro Municipality where a clock-in only counts if your location and your fingerprint agree. Before that I built TiroMoMangaung, a job board for my area, and along the way a fully tested payroll system, a desktop remote for an Arduino and a salon booking app. Most recently I have been building native iOS apps in Swift: Zaka, an offline-first expense tracker, and Yetsa, a planner that budgets the free windows in a day.',
-  'I’m looking for a junior full-stack role where I can ship reliable, well-tested software with a team.',
+  'My main project right now is Zaka for Android: I took my iPhone expense tracker to a native Kotlin and Jetpack Compose app that is live in Google Play closed testing, with 190+ tests running on every pull request and a tag-triggered pipeline that builds the signed release. Alongside it I am building MoTiroong, a staff attendance platform for the Mangaung Metro Municipality where a clock-in only counts if your location and your fingerprint agree. Before that came TiroMoMangaung, a job board for my area, Yetsa, an iOS planner that budgets the free windows in a day, a fully tested payroll system, a desktop remote for an Arduino and a salon booking app.',
+  'I’m looking for a software developer role where I can ship reliable, well-tested features with a team.',
 ]
 
 // Build line, listed newest first. `id` matches the station on the map.
 export const builds = [
   {
+    id: 'zaka-android',
+    name: 'Zaka for Android',
+    tagline: 'My iPhone expense tracker, rebuilt natively for Android and shipped to Google Play',
+    status: 'Live in Google Play closed testing',
+    flagship: true,
+    description:
+      'A native Kotlin and Jetpack Compose port of Zaka for iPhone: same app, same information architecture, Android’s own design language. Everything stays on the device: no account, no network and no INTERNET permission. The business logic lives in a plain Kotlin module that is tested without a device.',
+    bullets: [
+      'Shipped v1.2.0 to Google Play closed testing through a tag-triggered GitHub Actions pipeline that builds a signed, R8-shrunk AAB; signing secrets never touch the repository',
+      'Four-job CI on every pull request: JVM logic tests, lint, Robolectric unit and Compose tests, and emulator instrumented tests (190+ tests)',
+      'v1.3.0: backup and restore through the Storage Access Framework, validated in full and applied in one Room transaction, plus a biometric app lock',
+      'Unit, integration, system, security, white-box and black-box testing; fixed CSV formula injection and kept money screens out of screenshots',
+      'Expenses, Insights, Budgets and loyalty Cards with a CameraX barcode scanner, in a frosted-glass Compose UI with light and dark themes',
+    ],
+    tech: ['Kotlin', 'Jetpack Compose', 'Room', 'Coroutines / Flow', 'CameraX', 'BiometricPrompt', 'GitHub Actions'],
+    links: [{ label: 'repo', href: 'https://github.com/Jabulile1704/Zaka-Android' }],
+  },
+  {
     id: 'motiroong',
     name: 'MoTiroong',
     tagline: 'Geo-verified staff attendance for Mangaung Metro Municipality',
     status: 'In build · government client',
-    flagship: true,
     description:
       'Staff clock in and out with on-device biometric verification and GPS geofencing, so HR gets tamper-resistant, auditable records without raw biometric data ever leaving the phone. POPIA-conscious by design, with data hosted in africa-south1.',
     bullets: [
@@ -52,7 +69,7 @@ export const builds = [
   {
     id: 'zaka',
     name: 'Zaka',
-    tagline: 'An offline-first expense tracker for iPhone',
+    tagline: 'An offline-first expense tracker for iPhone, now also on Android',
     status: 'Shipped · on-device only',
     description:
       'Native iOS expense tracker in SwiftUI and SwiftData. Everything stays on the phone — no account, no network, nothing leaving the device — and the whole log exports as spreadsheet-clean CSV when you want it elsewhere.',
@@ -208,6 +225,7 @@ export const career = [
     bullets: [
       'Registered South African software company, founded 2025',
       'Mobile and cloud development alongside IT training',
+      'Publish Zaka to Google Play under the company’s developer account, owning the upload key, release signing and a closed-testing programme with 20+ testers',
       'Client and product work, delivered remotely',
     ],
   },
@@ -287,8 +305,8 @@ export const certGroups = [
 export const certCount = certGroups.reduce((n, g) => n + g.certs.length, 0)
 
 export const toolbox = [
-  'C#', 'ASP.NET Core', 'Java', 'Swift', 'SwiftUI', 'SwiftData', 'Dart', 'Flutter', 'Python',
-  'JavaScript', 'TypeScript', 'SQL',
+  'C#', 'ASP.NET Core', 'Java', 'Kotlin', 'Jetpack Compose', 'Room', 'Swift', 'SwiftUI', 'SwiftData', 'Dart', 'Flutter', 'Python',
+  'JavaScript', 'TypeScript', 'React', 'SQL',
   'PostgreSQL', 'Firebase', 'Next.js', 'Azure', 'AWS', 'GitHub Actions', 'Arduino', 'Linux',
 ]
 

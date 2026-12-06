@@ -305,7 +305,7 @@ p {
 .tm__svg {
   display: block;
   width: 100%;
-  min-width: 900px;
+  min-width: 975px;
   height: auto;
   padding: 0;
 }

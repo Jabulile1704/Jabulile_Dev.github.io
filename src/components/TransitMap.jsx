@@ -24,8 +24,9 @@ const build = [
   { x: 765, id: 'robotoremote', sub: 'C# ↔ Arduino', up: true },
   { x: 860, id: 'yetsa', sub: 'Swift · SwiftUI' },
   { x: 960, id: 'zaka', sub: 'Swift · SwiftData', up: true },
-  { x: 1050, id: 'motiroong', sub: 'gov client · in build', big: true },
-  { x: 1140, id: 'prayer', sub: 'family prayer rota', up: true, anchor: 'end', dashed: true, labelX: 1152 },
+  { x: 1050, id: 'motiroong', sub: 'gov client · in build' },
+  { x: 1150, id: 'zaka-android', sub: 'Kotlin · Compose · Play', up: true, big: true },
+  { x: 1240, id: 'prayer', sub: 'family prayer rota', anchor: 'end', dashed: true, labelX: 1252 },
 ].map((s) => ({ ...s, y: BY, name: builds.find((b) => b.id === s.id).name, href: `#build-${s.id}` }))
 
 const cert = [
@@ -111,7 +112,7 @@ export default function TransitMap() {
       <div className="tm__scroll">
         <svg
           className="tm__svg"
-          viewBox="0 118 1200 572"
+          viewBox="0 118 1300 572"
           role="group"
           aria-label="Transit map of career, build and certification lines. Each station links to its section."
         >
@@ -119,8 +120,8 @@ export default function TransitMap() {
             <path d={`M60 ${CY} H310 Q370 ${CY} 370 ${CY + 70} V${CY2 - 70} Q370 ${CY2} 440 ${CY2} H1100`} />
           </g>
           <g className="tm-line tm-build" data-dim={dim('build')}>
-            <path d={`M60 ${BY} H1050`} />
-            <path d={`M1050 ${BY} H1140`} className="tm-dotted" />
+            <path d={`M60 ${BY} H1150`} />
+            <path d={`M1150 ${BY} H1240`} className="tm-dotted" />
           </g>
           <g className="tm-line tm-cert" data-dim={dim('cert')}>
             <path d={`M60 ${XY} H1030 Q1100 ${XY} 1100 ${XY - 70} V${CY2 + 10}`} />

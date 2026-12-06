@@ -35,7 +35,7 @@ Both deploy from `main` on every push, from the same build.
 ├── public/
 │   ├── staticwebapp.config.json      # Azure routing, MIME types, headers
 │   ├── jabulile.jpg
-│   └── Jabulile_Mashibini_CV_*.pdf
+│   └── Jabulile_Mashibini_CV_Software_Developer.pdf
 ├── src/
 │   ├── data.js                       # ✏️ All portfolio content — edit here
 │   ├── App.jsx                       # Section layout

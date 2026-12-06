@@ -17,7 +17,7 @@ const career = [
 const build = [
   { x: 60, id: 'az104', sub: 'Azure · Entra ID', up: true, anchor: 'start' },
   { x: 160, id: 'tiro', sub: 'Flutter · Firebase' },
-  { x: 265, id: 'freshfadez', sub: 'Flutter UI', up: true },
+  { x: 265, id: 'freshfadez', sub: 'Flutter · Node API', up: true },
   { x: 470, id: 'unittesting', sub: 'C# · .NET tests' },
   { x: 570, id: 'mzansi', sub: 'C# · WinForms · MSTest', up: true },
   { x: 670, id: 'robotics', sub: 'Arduino · C++' },

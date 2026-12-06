@@ -165,16 +165,19 @@ export const builds = [
   {
     id: 'freshfadez',
     name: 'FreshFadez',
-    tagline: 'Salon appointment booking app',
+    tagline: 'Salon booking where a double booking cannot happen',
+    status: 'In build · salon client',
     description:
-      'Flutter front end for a hair salon. Clients sign in, browse services and the stylist team, and manage their appointments from an animated mobile UI. The booking backend is next.',
+      'A booking app for a hair salon in Bloemfontein: pick a service, choose a stylist, see the chair’s real free slots and book in about thirty seconds. A Flutter client sits on a Node, Express and TypeScript API over PostgreSQL. Next up before it goes to the client: connecting the app to the live API, real sign-in and a staff dashboard.',
     bullets: [
-      'Login, home, services, “Our Team”, appointments and profile screens',
-      'Appointment list with status, pricing in Rand, and edit or cancel actions',
-      'Typed models for salons, services, stylists and appointments, plus custom animated widgets',
+      'Availability engine works out what is genuinely bookable from business hours, each stylist’s week, time off and the existing diary',
+      'Double booking prevented by a PostgreSQL exclusion constraint, with a test that fires eight simultaneous bookings at one slot and expects exactly one to win',
+      'JWT access and rotating refresh tokens with Argon2; the client refreshes once on a 401 and concurrent 401s share that refresh',
+      'Strictly monochrome UI with a floating iOS-style glass bar, where status reads through fill and weight rather than colour',
+      'CI on every pull request: format, codegen freshness, analyze and 58 tests, the API’s against a real Postgres service container',
     ],
-    tech: ['Flutter', 'Dart', 'Material Design'],
-    links: [{ label: 'repo', href: 'https://github.com/Jabulile1704/fresh_fadez' }],
+    tech: ['Flutter', 'Riverpod', 'Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'Prisma', 'GitHub Actions'],
+    links: [{ label: 'repo', href: 'https://github.com/Jabulile1704/fresh_fadez/tree/revamp/booking-system' }],
   },
   {
     id: 'tiro',

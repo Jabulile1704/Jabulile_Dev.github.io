@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// This repo is the <username>.github.io user site, which Pages serves from the
-// domain root, so BASE_PATH is left unset and the base is '/'. It stays
-// configurable as an escape hatch for hosts that serve from a subdirectory.
+// Azure serves from the domain root, so it leaves BASE_PATH unset and gets '/'.
+// GitHub Pages serves this repo (Jabulile_Dev.github.io) as a project site
+// under /Jabulile_Dev.github.io/, so its workflow sets BASE_PATH to that.
 export default defineConfig({
   plugins: [react()],
   base: process.env.BASE_PATH || '/',

@@ -11,7 +11,7 @@ one for certifications.
 
 | Host | URL |
 |:--|:--|
-| GitHub Pages | [jabulile1704.github.io](https://jabulile1704.github.io/) |
+| GitHub Pages | [jabulile1704.github.io/Jabulile_Dev.github.io](https://jabulile1704.github.io/Jabulile_Dev.github.io/) |
 | Azure Static Web Apps | [proud-dune-0e00d6e10.3.azurestaticapps.net](https://proud-dune-0e00d6e10.3.azurestaticapps.net) |
 
 Both deploy from `main` on every push, from the same build.
@@ -75,10 +75,11 @@ Every push to `main` runs two workflows, each building with Node 22 and `npm run
 Vite bakes asset paths into `index.html` at build time via its `base` option, and getting it
 wrong produces a blank page whose only symptom is 404s in the console.
 
-`vite.config.js` reads the base from `BASE_PATH`, defaulting to `/`. This repo is the
-`<username>.github.io` **user site** and Azure serves from a domain root, so neither sets it
-and both get `/`. `BASE_PATH` stays configurable only as an escape hatch for a host that
-serves from a subdirectory.
+`vite.config.js` reads the base from `BASE_PATH`, defaulting to `/`. Azure serves from a
+domain root, so its workflow leaves it unset. The repo is named `Jabulile_Dev.github.io`,
+which does not match the GitHub username, so Pages treats it as a **project site** served
+under `/Jabulile_Dev.github.io/`, and the Pages workflow sets `BASE_PATH` to exactly that.
+The two hosts get two builds that differ only in this path.
 
 `public/staticwebapp.config.json` is copied into `dist/` by Vite, which puts it at the root of
 what Azure serves. It sets SPA fallback routing, the CV's MIME type, two security headers and

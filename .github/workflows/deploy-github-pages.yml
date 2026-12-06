@@ -20,8 +20,11 @@ jobs:
           node-version: 22
           cache: npm
       - name: Build
-        # No BASE_PATH: this repo is the <username>.github.io user site, which
-        # Pages serves from the domain root.
+        # The repo is named Jabulile_Dev.github.io, which does not match the
+        # username, so Pages serves it as a project site under
+        # /Jabulile_Dev.github.io/ and the build needs that base path.
+        env:
+          BASE_PATH: /Jabulile_Dev.github.io/
         run: |
           npm ci
           npm run build

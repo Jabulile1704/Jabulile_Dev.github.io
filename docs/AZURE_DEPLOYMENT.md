@@ -1,6 +1,6 @@
 # Deploying this portfolio to Azure Static Web Apps
 
-A step-by-step guide for deploying `Jabulile1704.github.io` to Azure
+A step-by-step guide for deploying `Jabulile_Dev.github.io` to Azure
 Static Web Apps (SWA), wired to GitHub so every push to `main` redeploys
 automatically.
 
@@ -35,9 +35,10 @@ Written for an **Azure for Students** subscription.
 > in GitHub Actions on a pinned Node 22, then upload with
 > `skip_app_build: true`.
 >
-> The site also stays live on GitHub Pages at <https://jabulile1704.github.io/>.
-> Both hosts serve from a domain root, so one build works for both and
-> `BASE_PATH` stays unset.
+> The site also stays live on GitHub Pages at
+> <https://jabulile1704.github.io/Jabulile_Dev.github.io/>. Pages serves it from
+> that subdirectory, so the Pages workflow sets `BASE_PATH`; Azure serves from
+> the domain root and leaves it unset.
 
 ---
 
@@ -81,9 +82,10 @@ https://jabulile1704.github.io/JM-Mashibini-Website-Portfolio-/
                                 └──────── subdirectory ────────┘
 ```
 
-The repo has since been renamed to `Jabulile1704.github.io`, making it a **user
-site**, which Pages serves from the domain root — the same way Azure Static Web
-Apps serves it:
+The repo was then renamed to `Jabulile1704.github.io`, a **user site** served
+from the domain root, and later to `Jabulile_Dev.github.io`. That name does not
+match the username, so it is a project site again, served under
+`/Jabulile_Dev.github.io/`. Azure Static Web Apps serves from the domain root:
 
 ```
 https://something-123.azurestaticapps.net/
@@ -106,8 +108,8 @@ screen, only a failed request in the browser console.
 base: process.env.BASE_PATH || '/',
 ```
 
-- **Azure**, and **Pages as a user site**, set nothing → base is `/` ✅
-- **A subdirectory host** sets `BASE_PATH=/<repo-name>/` ✅
+- **Azure** sets nothing → base is `/` ✅
+- **GitHub Pages** sets `BASE_PATH=/Jabulile_Dev.github.io/` in its workflow ✅
 
 Both deployments keep working. You can verify this yourself at any time:
 
@@ -168,7 +170,7 @@ git push origin main
    | Field | Value |
    |---|---|
    | Organization | `Jabulile1704` |
-   | Repository | `Jabulile1704.github.io` |
+   | Repository | `Jabulile_Dev.github.io` |
    | Branch | `main` |
 
 7. On **Build Details**, this is the part that matters most:

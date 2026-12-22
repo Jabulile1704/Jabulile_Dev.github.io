@@ -20,11 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - name: Build
-        # The repo is named Jabulile_Dev.github.io, which does not match the
-        # username, so Pages serves it as a project site under
-        # /Jabulile_Dev.github.io/ and the build needs that base path.
-        env:
-          BASE_PATH: /Jabulile_Dev.github.io/
+        # Checks the files and copies site/ to dist/. Every path is relative,
+        # so the same build works here and on Azure.
         run: |
           npm ci
           npm run build

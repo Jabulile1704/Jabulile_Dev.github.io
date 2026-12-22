@@ -8,6 +8,16 @@ Written for an **Azure for Students** subscription.
 
 ---
 
+> ## Note, December 2026
+>
+> The site is now plain HTML, CSS and JavaScript in `site/`, with no Vite or React. The Azure
+> resource, workflow and token are unchanged, and `npm run build` still writes `dist/`. The parts
+> of this guide about Vite's `base` option and `BASE_PATH` (section 1 and the blank-page
+> troubleshooting entry) describe the earlier version. The current headers are in
+> `site/staticwebapp.config.json`, not the appendix.
+
+---
+
 > ## ✅ Unblocked and deployed — 2026-11-04
 >
 > This guide was parked because the **Azure for Students** subscription was
